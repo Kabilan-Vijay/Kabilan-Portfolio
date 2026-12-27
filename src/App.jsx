@@ -12,7 +12,9 @@ import {
   Palette,
   Mail,
   MapPin,
-  Lightbulb
+  Lightbulb,
+  Menu,
+  X
 } from "lucide-react";
 
 const photos = `${import.meta.env.BASE_URL}assets/photos/`;
@@ -247,7 +249,21 @@ function Header({ darkMode, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState("");
   const [pastHero, setPastHero] = useState(false);
   const [swingId, setSwingId] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const logoRef = useRef(null);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = event => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   useEffect(() => {
     let frame = null;
@@ -383,6 +399,20 @@ function Header({ darkMode, onToggleTheme }) {
         <KineticText>KABILAN V</KineticText>
       </a>
 
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className="mobile-menu-toggle"
+        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+        aria-controls="primary-navigation"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(open => !open)}
+      >
+        {menuOpen
+          ? <X size={20} aria-hidden="true" />
+          : <Menu size={20} aria-hidden="true" />}
+      </button>
+
       <div className="theme-control">
         <button
           className="theme-rope"
@@ -415,13 +445,19 @@ function Header({ darkMode, onToggleTheme }) {
         </span>
       </div>
 
-      <nav id="primary-navigation" className="nav" aria-label="Main navigation">
+      <nav
+        id="primary-navigation"
+        className={`nav${menuOpen ? " open" : ""}`}
+        aria-label="Main navigation"
+        onClick={() => setMenuOpen(false)}
+      >
         {["About", "Expertise", "Work", "Studio", "Journey"].map(x => (
           <a
             key={x}
             href={"#" + x.toLowerCase()}
             className={`kinetic-target${activeSection === x.toLowerCase() ? " active" : ""}`}
             aria-current={activeSection === x.toLowerCase() ? "location" : undefined}
+            onClick={() => setMenuOpen(false)}
           >
             <KineticText>{x}</KineticText>
           </a>
@@ -430,6 +466,7 @@ function Header({ darkMode, onToggleTheme }) {
           className={`nav-cta kinetic-target${activeSection === "contact" ? " active" : ""}`}
           href="#contact"
           aria-current={activeSection === "contact" ? "location" : undefined}
+          onClick={() => setMenuOpen(false)}
         >
           <KineticText>Let's talk ↗</KineticText>
         </a>
