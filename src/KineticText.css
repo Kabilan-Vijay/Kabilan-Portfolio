@@ -1,0 +1,131 @@
+.kinetic-target {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale .28s cubic-bezier(.22, 1, .36, 1);
+}
+
+.kinetic-target:hover {
+  scale: 1.008;
+}
+
+.kinetic-target:active {
+  scale: .985;
+}
+
+.kinetic-target:focus-visible {
+  outline: 2px solid #b08a60;
+  outline-offset: 4px;
+}
+
+.kinetic-text {
+  display: inline;
+}
+
+.kinetic-word {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  vertical-align: baseline;
+}
+
+.kinetic-word__base {
+  display: inline-block;
+  transition: color .45s ease;
+}
+
+.kinetic-word__slice {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #b08a60;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-text-fill-color: #b08a60;
+  text-shadow: 0 0 8px rgba(176, 138, 96, .14);
+  will-change: transform, opacity;
+}
+
+.kinetic-word__slice--top {
+  clip-path: inset(0 0 66% 0);
+}
+
+.kinetic-word__slice--middle {
+  clip-path: inset(34% 0 33% 0);
+}
+
+.kinetic-word__slice--bottom {
+  clip-path: inset(67% 0 0 0);
+}
+
+.kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__base {
+  color: #b08a60;
+}
+
+.kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__slice {
+  animation-duration: .68s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--kinetic-word-order, 0) * 14ms);
+}
+
+.kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__slice--top {
+  animation-name: kineticSliceTop;
+}
+
+.kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__slice--middle {
+  animation-name: kineticSliceMiddle;
+  animation-delay: calc(var(--kinetic-word-order, 0) * 14ms + 25ms);
+}
+
+.kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__slice--bottom {
+  animation-name: kineticSliceBottom;
+  animation-delay: calc(var(--kinetic-word-order, 0) * 14ms + 50ms);
+}
+
+@keyframes kineticSliceTop {
+  0%, 100% { opacity: 0; transform: translateY(0) skewX(0); }
+  24%, 52% { opacity: .9; transform: translateY(-3px) skewX(-3deg); }
+  78% { opacity: .45; transform: translateY(1px) skewX(1deg); }
+}
+
+@keyframes kineticSliceMiddle {
+  0%, 100% { opacity: 0; transform: translateY(0) skewX(0); }
+  28%, 55% { opacity: .82; transform: translateY(2px) skewX(2deg); }
+  80% { opacity: .38; transform: translateY(-1px) skewX(-1deg); }
+}
+
+@keyframes kineticSliceBottom {
+  0%, 100% { opacity: 0; transform: translateY(0) skewX(0); }
+  20%, 48% { opacity: .74; transform: translateY(-2px) skewX(-2deg); }
+  76% { opacity: .32; transform: translateY(1px) skewX(1deg); }
+}
+
+.dark-mode .kinetic-target:focus-visible {
+  outline-color: #d8c2a8;
+}
+
+.dark-mode .kinetic-word__slice,
+.dark-mode .kinetic-target:is(:hover, :focus-visible, :active) .kinetic-word__base {
+  color: #d8c2a8;
+  -webkit-text-fill-color: #d8c2a8;
+}
+
+@media (hover: none) {
+  .kinetic-target:hover {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-target,
+  .kinetic-word__base,
+  .kinetic-word__slice {
+    transition: none;
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .kinetic-target:hover,
+  .kinetic-target:active {
+    scale: 1;
+  }
+}
