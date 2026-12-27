@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Lightbulb } from "lucide-react";
 import KineticText from "./KineticText";
 
-const posterBase = "/assets/posters/";
+const posterBase = `${import.meta.env.BASE_URL}assets/posters/`;
+const placeholder = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`;
 const posters = [
   ["mbbs-journey.jpg", "MBBS Journey"],
   ["diwali-navy.jpg", "Diwali Campaign"],
@@ -92,8 +93,8 @@ export default function VKCreationCaseStudy() {
         </span>
       </div>
       <nav className="vk-case-nav">
-        <a className="kinetic-target" href="/"><KineticText>KABILAN V</KineticText></a>
-        <a className="kinetic-target" href="/"><KineticText>BACK TO PORTFOLIO</KineticText> <ArrowUpRight size={14} /></a>
+        <a className="kinetic-target" href={import.meta.env.BASE_URL}><KineticText>KABILAN V</KineticText></a>
+        <a className="kinetic-target" href={import.meta.env.BASE_URL}><KineticText>BACK TO PORTFOLIO</KineticText> <ArrowUpRight size={14} /></a>
       </nav>
       <header className="vk-case-hero">
         <p>INDEPENDENT CREATIVE STUDIO · CASE STUDY 01</p>
@@ -168,7 +169,7 @@ export default function VKCreationCaseStudy() {
                     alt=""
                     aria-hidden="true"
                     draggable="false"
-                    onError={(event) => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+                    onError={(event) => { event.currentTarget.src = placeholder; }}
                   />
                   <span className="vk-record-cover-meta">
                     <small>{String(index + 1).padStart(2, "0")} / {String(posters.length).padStart(2, "0")}</small>
@@ -233,7 +234,7 @@ export default function VKCreationCaseStudy() {
             <img
               src={posterBase + selectedPoster[0]}
               alt={selectedPoster[1]}
-              onError={(event) => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+              onError={(event) => { event.currentTarget.src = placeholder; }}
             />
             <p>{selectedPoster[1]}</p>
           </div>
@@ -245,7 +246,7 @@ export default function VKCreationCaseStudy() {
         <p>VK's Creation is an ongoing creative journey. The focus is to keep improving the visual craft, build stronger brand systems and create work that solves real communication needs.</p>
         <a className="kinetic-target" href="mailto:vkscreation30@gmail.com"><KineticText>LET'S CREATE TOGETHER</KineticText> <ArrowUpRight size={16} /></a>
       </section>
-      <footer className="vk-case-footer"><span>© {new Date().getFullYear()} KABILAN V</span><a className="kinetic-target" href="/"><KineticText>RETURN TO HOME ↗</KineticText></a></footer>
+      <footer className="vk-case-footer"><span>© {new Date().getFullYear()} KABILAN V</span><a className="kinetic-target" href={import.meta.env.BASE_URL}><KineticText>RETURN TO HOME ↗</KineticText></a></footer>
     </main>
   );
 }

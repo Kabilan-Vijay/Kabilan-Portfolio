@@ -15,8 +15,8 @@ import {
   Lightbulb
 } from "lucide-react";
 
-const photos = "/assets/photos/";
-const posters = "/assets/posters/";
+const photos = `${import.meta.env.BASE_URL}assets/photos/`;
+const posters = `${import.meta.env.BASE_URL}assets/posters/`;
 
 
 const projects = [
@@ -586,7 +586,7 @@ function Hero() {
               alt="Kabilan in a white shirt"
               fetchPriority="high"
               loading="eager"
-              onError={(event) => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+              onError={(event) => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }}
             />
           </div>
 
@@ -647,7 +647,7 @@ function About() {
             className="about-photo"
             src={photos + "portrait-orange-shirt.jpg"}
             alt="Kabilan in an orange shirt"
-            onError={(event) => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+            onError={(event) => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }}
           />
           <small className="caption">KABILAN V · ALWAYS LEARNING</small>
         </Reveal>
@@ -785,7 +785,7 @@ function ProjectDetail({ project, onClose, darkMode, onToggleTheme }) {
           <img
             src={project.cover}
             alt={`${project.title} project cover`}
-            onError={event => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+            onError={event => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }}
           />
           <div className="case-study-cover-shade" />
           <div className="case-study-cover-copy">
@@ -1062,7 +1062,7 @@ function Work({ darkMode, onToggleTheme }) {
                       src={project.cover}
                       alt=""
                       aria-hidden="true"
-                      onError={event => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+                      onError={event => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }}
                     />
                     <span className="project-wheel-art-shade" />
                     <span className="project-wheel-orbit project-wheel-orbit-one" />
@@ -1208,7 +1208,7 @@ function Studio() {
             </a>
             <a
               className="studio-cta studio-cta-case kinetic-target"
-              href="/projects/vks-creation"
+              href={`${import.meta.env.BASE_URL}#/projects/vks-creation`}
             >
               <span>View full case study</span>
               <ArrowUpRight size={17} aria-hidden="true" />
@@ -1305,7 +1305,7 @@ function Studio() {
                       alt=""
                       aria-hidden="true"
                       draggable="false"
-                      onError={event => { event.currentTarget.src = "/assets/image-placeholder.svg"; }}
+                      onError={event => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }}
                     />
                     <span className="vk-record-cover-meta">
                       <small>{String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</small>
@@ -1361,7 +1361,7 @@ function Studio() {
       {selected && (
         <div className="lightbox" onClick={() => setSelected(null)}>
           <button className="kinetic-target" aria-label="Close"><KineticText>×</KineticText></button>
-          <img src={posters + selected[0]} alt={selected[1]} onError={(event) => { event.currentTarget.src = "/assets/image-placeholder.svg"; }} />
+          <img src={posters + selected[0]} alt={selected[1]} onError={(event) => { event.currentTarget.src = `${import.meta.env.BASE_URL}assets/image-placeholder.svg`; }} />
           <p>{selected[1]}</p>
         </div>
       )}
@@ -1480,10 +1480,16 @@ function Footer() {
 }
 
 export default function App() {
-  const isVKPage =
-    window.location.pathname === "/projects/vks-creation";
+  const [currentHash, setCurrentHash] = useState(window.location.hash);
+  const isVKPage = currentHash === "#/projects/vks-creation";
   const [introPhase, setIntroPhase] = useState(isVKPage ? "done" : "visible");
   const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const updateRoute = () => setCurrentHash(window.location.hash);
+    window.addEventListener("hashchange", updateRoute);
+    return () => window.removeEventListener("hashchange", updateRoute);
+  }, []);
 
   useEffect(() => {
     if (isVKPage) return;
