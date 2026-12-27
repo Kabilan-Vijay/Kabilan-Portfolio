@@ -4313,7 +4313,7 @@ footer .logo { color:#f5f0e8; }
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .wrap {
     width: calc(100% - 40px);
   }
@@ -4402,6 +4402,16 @@ footer .logo { color:#f5f0e8; }
     left: 0;
     bottom: 0;
     padding: 18px 12px 0;
+    background: var(--paper);
+  }
+
+  .portfolio-page.dark-mode .hero-front-copy {
+    background: #191512;
+    color: #f2e9df;
+  }
+
+  .portfolio-page.dark-mode .hero-front-copy .intro {
+    color: #d5c7b9;
   }
 
   .hero-front-copy h1 {
