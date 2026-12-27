@@ -17,6 +17,7 @@ import {
 
 const photos = `${import.meta.env.BASE_URL}assets/photos/`;
 const posters = `${import.meta.env.BASE_URL}assets/posters/`;
+const projectCovers = `${import.meta.env.BASE_URL}images/projects/`;
 
 
 const projects = [
@@ -30,7 +31,7 @@ const projects = [
     year: "2025",
     team: "Independent project",
     art: "health",
-    cover: "/images/projects/disease-prediction-cover.webp",
+    cover: `${projectCovers}disease-prediction-cover.webp`,
     coverMark: ["DATA", "TO INSIGHT"],
     overview: "A supervised machine learning framework that analyses structured patient clinical information to estimate potential disease risk and support preliminary screening.",
     problem: [
@@ -88,7 +89,7 @@ const projects = [
     year: "2026",
     team: "Cifer Nova",
     art: "storm",
-    cover: "/images/projects/thunderguard-cover.webp",
+    cover: `${projectCovers}thunderguard-cover.webp`,
     coverMark: ["0–60", "MINUTE NOWCAST"],
     overview: "An AI-powered multimodal weather intelligence platform designed to combine radar, satellite, lightning and atmospheric observations to generate localised thunderstorm and lightning nowcasts over a 0–60 minute horizon.",
     problem: ["Rapid thunderstorm development", "Fragmented atmospheric observations", "Difficulty understanding complex weather signals", "Limited localised short-term insights", "Need for actionable risk communication"],
@@ -117,7 +118,7 @@ const projects = [
     year: "2026",
     team: "Cifer Nova",
     art: "craft",
-    cover: "/images/projects/craft2commerce-cover.webp",
+    cover: `${projectCovers}craft2commerce-cover.webp`,
     coverMark: ["CRAFT", "MEETS COMMERCE"],
     overview: "A mobile-first AI-powered ecosystem designed to help traditional artisans digitise their products, improve online presentation, understand market demand and connect with potential buyers.",
     problem: ["Limited professional product photography", "Language and digital literacy barriers", "Difficulty creating online catalogues", "Unclear product pricing", "Limited market visibility", "Lack of relevant buyer access"],
@@ -146,7 +147,7 @@ const projects = [
     year: "2026",
     team: "Cifer Nova",
     art: "hopenet",
-    cover: "/images/projects/hopenet-cover.webp",
+    cover: `${projectCovers}hopenet-cover.webp`,
     coverMark: ["HOPE", "IN EVERY RESPONSE"],
     overview: "A community-first disaster management ecosystem designed to connect citizens, volunteers, authorities and animal welfare organisations through preparedness, emergency response and post-disaster recovery.",
     problem: ["Delayed emergency communication", "Limited access in remote areas", "Fragmented rescue coordination", "Difficulty identifying vulnerable communities", "Inefficient resource distribution", "Disconnected post-disaster recovery"],
